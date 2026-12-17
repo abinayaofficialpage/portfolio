@@ -1,273 +1,184 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const cursorGlow = document.getElementById('cursor-glow');
-  if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
-    window.addEventListener('mousemove', (e) => {
-      cursorGlow.style.left = `${e.clientX}px`;
-      cursorGlow.style.top = `${e.clientY}px`;
-    });
-  }
+  const greetEl = document.getElementById('type-greeting');
+  const roleEl = document.getElementById('type-role');
+  const bioEl = document.getElementById('type-bio');
 
-  const typingElement = document.getElementById('typing-text');
-  const phrases = [
-    'Full Stack Web Applications',
-    'Responsive React.js Interfaces',
-    'RESTful Node & Express APIs',
-    'Structured MongoDB Schemas'
+  const greetText = "Hi, I'm Abinaya R";
+  const bioText =
+    "I design and build clean MERN Stack applications, smooth user interfaces, and reliable REST APIs — while actively delivering complete final-year academic projects for college students.";
+
+  const roles = [
+    'Full Stack MERN Developer',
+    'Frontend & React.js Builder',
+    'Final-Year Student Project Developer'
   ];
 
-  let phraseIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-
-  function typeLoop() {
-    if (!typingElement) return;
-    const currentPhrase = phrases[phraseIndex];
-
-    if (isDeleting) {
-      typingElement.textContent = currentPhrase.substring(0, charIndex - 1);
-      charIndex--;
-    } else {
-      typingElement.textContent = currentPhrase.substring(0, charIndex + 1);
-      charIndex++;
+  function typeText(el, text, speed, callback) {
+    let i = 0;
+    el.textContent = '';
+    function step() {
+      if (i < text.length) {
+        el.textContent += text.charAt(i);
+        i++;
+        setTimeout(step, speed);
+      } else if (callback) {
+        callback();
+      }
     }
-
-    let speed = isDeleting ? 45 : 85;
-
-    if (!isDeleting && charIndex === currentPhrase.length) {
-      speed = 1800;
-      isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      phraseIndex = (phraseIndex + 1) % phrases.length;
-      speed = 400;
-    }
-
-    setTimeout(typeLoop, speed);
+    step();
   }
 
-  typeLoop();
+  let roleIdx = 0;
+  let charIdx = 0;
+  let deleting = false;
 
-  const tiltCards = document.querySelectorAll('.tilt-card');
-  tiltCards.forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
+  function loopRoles() {
+    const current = roles[roleIdx];
+    roleEl.textContent = deleting
+      ? current.substring(0, charIdx - 1)
+      : current.substring(0, charIdx + 1);
+    charIdx = deleting ? charIdx - 1 : charIdx + 1;
 
-      const rotateX = ((y - centerY) / centerY) * -4;
-      const rotateY = ((x - centerX) / centerX) * 4;
+    let delay = deleting ? 40 : 75;
+    if (!deleting && charIdx === current.length) {
+      delay = 1600;
+      deleting = true;
+    } else if (deleting && charIdx === 0) {
+      deleting = false;
+      roleIdx = (roleIdx + 1) % roles.length;
+      delay = 350;
+    }
+    setTimeout(loopRoles, delay);
+  }
 
-      card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-    });
+  typeText(greetEl, greetText, 65, () => {
+    loopRoles();
+    typeText(bioEl, bioText, 18);
+  });
 
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)';
+  const animatedEls = document.querySelectorAll('.jump-in, .slide-left, .slide-right');
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+        }
+      });
+    },
+    { threshold: 0.14 }
+  );
+  animatedEls.forEach((el) => observer.observe(el));
+
+  const progress = document.getElementById('scroll-progress');
+  const topBtn = document.getElementById('top-btn');
+  const sections = document.querySelectorAll('section[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = `${(window.scrollY / docHeight) * 100}%`;
+
+    topBtn.classList.toggle('show', window.scrollY > 400);
+
+    const pos = window.scrollY + 160;
+    sections.forEach((sec) => {
+      if (pos >= sec.offsetTop && pos < sec.offsetTop + sec.offsetHeight) {
+        navAnchors.forEach((a) => a.classList.remove('active'));
+        const active = document.querySelector(`.nav-links a[href="#${sec.id}"]`);
+        if (active) active.classList.add('active');
+      }
     });
   });
 
-  const navToggle = document.getElementById('nav-toggle');
-  const navMenu = document.getElementById('nav-menu');
-  const navLinks = document.querySelectorAll('.nav__link');
+  topBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
-  if (navToggle && navMenu) {
-    navToggle.addEventListener('click', () => {
-      const isOpen = navMenu.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', isOpen);
-      navToggle.innerHTML = isOpen
-        ? '<i class="fas fa-times"></i>'
-        : '<i class="fas fa-bars"></i>';
-    });
+  const menuBtn = document.getElementById('menu-btn');
+  const navLinks = document.getElementById('nav-links');
+  menuBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navAnchors.forEach((a) => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
 
-    navLinks.forEach((link) => {
-      link.addEventListener('click', () => {
-        navMenu.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-        navToggle.innerHTML = '<i class="fas fa-bars"></i>';
-      });
-    });
-  }
+  const modal = document.getElementById('cert-modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalMeta = document.getElementById('modal-meta');
+  const modalPdf = document.getElementById('modal-pdf');
+  const modalImg = document.getElementById('modal-img');
+  const modalFallback = document.getElementById('modal-fallback');
+  const missingFile = document.getElementById('missing-file');
 
-  const sections = document.querySelectorAll('section[id]');
-  const backToTopBtn = document.getElementById('back-to-top');
-
-  function onScroll() {
-    const scrollY = window.scrollY + 150;
-
-    sections.forEach((sec) => {
-      const top = sec.offsetTop;
-      const height = sec.offsetHeight;
-      const id = sec.getAttribute('id');
-      const link = document.querySelector(`.nav__link[href="#${id}"]`);
-
-      if (link) {
-        if (scrollY >= top && scrollY < top + height) {
-          link.classList.add('active');
-        } else {
-          link.classList.remove('active');
-        }
-      }
-    });
-
-    if (backToTopBtn) {
-      if (window.scrollY > 400) {
-        backToTopBtn.classList.add('show');
-      } else {
-        backToTopBtn.classList.remove('show');
-      }
-    }
-  }
-
-  window.addEventListener('scroll', onScroll);
-
-  if (backToTopBtn) {
-    backToTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
-
-  const revealItems = document.querySelectorAll('.reveal-up, .reveal-scale');
-
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry, idx) => {
-          if (entry.isIntersecting) {
-            setTimeout(() => {
-              entry.target.classList.add('visible');
-            }, idx * 80);
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    revealItems.forEach((item) => observer.observe(item));
-  } else {
-    revealItems.forEach((item) => item.classList.add('visible'));
-  }
-
-  const certModal = document.getElementById('cert-modal');
-  const certModalTitle = document.getElementById('cert-modal-title');
-  const certModalMeta = document.getElementById('cert-modal-meta');
-  const certModalPdf = document.getElementById('cert-modal-pdf');
-  const certModalImg = document.getElementById('cert-modal-image');
-  const certModalFallback = document.getElementById('cert-modal-fallback');
-  const certMissingFilename = document.getElementById('cert-missing-filename');
-  const certModalClose = document.getElementById('cert-modal-close');
-  const certButtons = document.querySelectorAll('.btn-cert-view');
-
-  function openCertModal(title, meta, fileSrc) {
-    if (!certModal) return;
-    certModalTitle.textContent = title;
-    certModalMeta.textContent = meta;
-    certMissingFilename.textContent = fileSrc;
-
-    certModalFallback.hidden = true;
-    certModalPdf.hidden = true;
-    certModalImg.hidden = true;
-    certModalPdf.src = '';
-    certModalImg.src = '';
-
-    const isPdf = /\.pdf(\?|#|$)/i.test(fileSrc);
-
-    if (isPdf) {
-      certModalPdf.hidden = false;
-      certModalPdf.src = fileSrc;
-    } else {
-      certModalImg.hidden = false;
-      certModalImg.src = fileSrc;
-      certModalImg.onerror = () => {
-        certModalImg.hidden = true;
-        certModalFallback.hidden = false;
-      };
-    }
-
-    certModal.classList.add('open');
-    certModal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeCertModal() {
-    if (!certModal) return;
-    certModal.classList.remove('open');
-    certModal.setAttribute('aria-hidden', 'true');
-    certModalPdf.src = '';
+  function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    modalPdf.src = '';
     document.body.style.overflow = '';
   }
 
-  certButtons.forEach((btn) => {
+  document.querySelectorAll('.cert-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      openCertModal(
-        btn.getAttribute('data-cert-title'),
-        btn.getAttribute('data-cert-meta'),
-        btn.getAttribute('data-cert-img')
-      );
+      const file = btn.getAttribute('data-file');
+      modalTitle.textContent = btn.getAttribute('data-title');
+      modalMeta.textContent = btn.getAttribute('data-meta');
+      missingFile.textContent = file;
+
+      modalFallback.hidden = true;
+      modalPdf.hidden = true;
+      modalImg.hidden = true;
+
+      if (/\.pdf$/i.test(file)) {
+        modalPdf.hidden = false;
+        modalPdf.src = file;
+      } else {
+        modalImg.hidden = false;
+        modalImg.src = file;
+        modalImg.onerror = () => {
+          modalImg.hidden = true;
+          modalFallback.hidden = false;
+        };
+      }
+
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
     });
   });
 
-  if (certModalClose) {
-    certModalClose.addEventListener('click', closeCertModal);
-  }
-
-  if (certModal) {
-    certModal.addEventListener('click', (e) => {
-      if (e.target === certModal) {
-        closeCertModal();
-      }
-    });
-  }
-
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && certModal && certModal.classList.contains('open')) {
-      closeCertModal();
+    if (e.key === 'Escape') closeModal();
+  });
+
+  const form = document.getElementById('contact-form');
+  const feedback = document.getElementById('form-feedback');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    ['name', 'email', 'subject', 'message'].forEach((id) => {
+      document.getElementById(`${id}-err`).textContent = '';
+    });
+    feedback.textContent = '';
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const subject = document.getElementById('subject').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    let ok = true;
+    if (name.length < 2) { document.getElementById('name-err').textContent = 'Enter your name.'; ok = false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('email-err').textContent = 'Enter a valid email.'; ok = false; }
+    if (subject.length < 3) { document.getElementById('subject-err').textContent = 'Enter a topic.'; ok = false; }
+    if (message.length < 10) { document.getElementById('message-err').textContent = 'Write at least 10 characters.'; ok = false; }
+
+    if (ok) {
+      feedback.textContent = `Thanks ${name}! Your message is ready — connect Formspree to receive emails directly.`;
+      form.reset();
     }
   });
-
-  const contactForm = document.getElementById('contact-form');
-  const formFeedback = document.getElementById('form-feedback');
-
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      ['name', 'email', 'subject', 'message'].forEach((id) => {
-        document.getElementById(`${id}-error`).textContent = '';
-      });
-      formFeedback.textContent = '';
-      formFeedback.className = 'form-feedback';
-
-      const name = document.getElementById('name').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const subject = document.getElementById('subject').value.trim();
-      const message = document.getElementById('message').value.trim();
-
-      let valid = true;
-
-      if (name.length < 2) {
-        document.getElementById('name-error').textContent = 'Please enter your name.';
-        valid = false;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        document.getElementById('email-error').textContent = 'Please enter a valid email.';
-        valid = false;
-      }
-      if (subject.length < 3) {
-        document.getElementById('subject-error').textContent = 'Please enter a subject.';
-        valid = false;
-      }
-      if (message.length < 10) {
-        document.getElementById('message-error').textContent = 'Message must be at least 10 characters.';
-        valid = false;
-      }
-
-      if (valid) {
-        formFeedback.textContent = `Thanks, ${name}! Your message passed validation. Connect Formspree or a Node.js backend to deliver real emails.`;
-        formFeedback.classList.add('success');
-        contactForm.reset();
-      }
-    });
-  }
 });

@@ -3,323 +3,329 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Creative Portfolio of Abinaya R — Full Stack Developer specializing in React.js, JavaScript (ES6+), Node.js, Express.js, and MongoDB." />
-  <meta name="keywords" content="Abinaya R, Full Stack Developer, MERN Stack, React.js, Node.js, MongoDB, Portfolio, Erode" />
-  <meta name="author" content="Abinaya R" />
+  <meta name="description" content="Abinaya R — Full Stack MERN Developer & Final-Year Project Builder from Erode, Tamil Nadu." />
   <title>Abinaya R | Full Stack Developer</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
-  <div class="aurora-bg" aria-hidden="true">
-    <div class="blob blob--violet"></div>
-    <div class="blob blob--blue"></div>
-    <div class="blob blob--lavender"></div>
-  </div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="ambient-orb orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb orb-2" aria-hidden="true"></div>
+  <div class="ambient-orb orb-3" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress"></div>
 
-  <header class="header" id="header">
-    <nav class="nav" aria-label="Primary Navigation">
-      <a href="#home" class="nav__brand">
-        <span class="brand-badge"><i class="fas fa-code"></i></span>
-        <span class="brand-text">
-          <span class="brand-name">Abinaya R</span>
-          <span class="brand-role">Full Stack Developer</span>
+  <header class="navbar" id="navbar">
+    <div class="nav-shell">
+      <a href="#home" class="brand">
+        <span class="brand-dot"><i class="fas fa-terminal"></i></span>
+        <span class="brand-copy">
+          <strong>Abinaya R</strong>
+          <small>MERN Stack Engineer</small>
         </span>
       </a>
 
-      <ul class="nav__menu" id="nav-menu">
-        <li><a href="#home" class="nav__link active">Home</a></li>
-        <li><a href="#about" class="nav__link">About</a></li>
-        <li><a href="#skills" class="nav__link">Skills</a></li>
-        <li><a href="#experience" class="nav__link">Experience</a></li>
-        <li><a href="#projects" class="nav__link">Projects</a></li>
-        <li><a href="#education" class="nav__link">Education</a></li>
-        <li><a href="#contact" class="nav__link">Contact</a></li>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">Story</a></li>
+        <li><a href="#services">Student Projects</a></li>
+        <li><a href="#skills">Toolkit</a></li>
+        <li><a href="#projects">Builds</a></li>
+        <li><a href="#certificates">Credentials</a></li>
+        <li><a href="#contact">Connect</a></li>
       </ul>
 
-      <button class="nav__toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <button class="menu-btn" id="menu-btn" aria-label="Toggle Menu">
         <i class="fas fa-bars"></i>
       </button>
-    </nav>
+    </div>
   </header>
 
   <main>
     <section class="hero section" id="home">
-      <div class="container hero__container">
-        <div class="hero__content reveal-up">
-          <div class="status-pill">
-            <span class="pulse-dot"></span> Open to Full Stack &amp; Frontend Roles
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <div class="live-badge">
+            <span class="pulse"></span>
+            Available for Full Stack Roles &amp; Final-Year Projects
           </div>
 
-          <h1 class="hero__title">
-            Hi, I'm <span class="gradient-text">Abinaya R</span>
+          <h1 class="hero-heading">
+            <span id="type-greeting"></span>
           </h1>
 
-          <div class="hero__typing-wrapper">
-            <span class="typing-prefix">I build </span>
-            <span class="typing-text" id="typing-text">Full Stack Web Applications</span>
-            <span class="typing-cursor">|</span>
-          </div>
-
-          <p class="hero__description">
-            Full Stack Developer with hands-on internship and project experience building responsive web applications across React.js, JavaScript (ES6+), Node.js, Express.js, and MongoDB. Delivered multi-track learning platforms and visitor &amp; shift management systems featuring RESTful APIs, structured database schemas, and modular UI components, with a strong commitment to clean code and continuous learning.
+          <p class="hero-role">
+            <span id="type-role"></span><span class="caret">|</span>
           </p>
 
-          <div class="hero__buttons">
-            <a href="#projects" class="btn btn--primary magnetic">
-              <span>Explore Projects</span>
-              <i class="fas fa-arrow-right"></i>
+          <p class="hero-bio" id="type-bio"></p>
+
+          <div class="hero-chips">
+            <span><i class="fab fa-react"></i> React.js</span>
+            <span><i class="fab fa-node-js"></i> Node.js</span>
+            <span><i class="fas fa-route"></i> Express.js</span>
+            <span><i class="fas fa-database"></i> MongoDB</span>
+            <span><i class="fas fa-graduation-cap"></i> Final-Year Projects</span>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>See My Builds</span>
+              <i class="fas fa-arrow-up-right-from-square"></i>
             </a>
-            <a href="#contact" class="btn btn--glass magnetic">
-              <span>Let's Talk</span>
-              <i class="fas fa-paper-plane"></i>
+            <a href="#services" class="btn btn-outline">
+              <span>Need a Project?</span>
+              <i class="fas fa-bolt"></i>
             </a>
           </div>
 
-          <div class="hero__socials">
-            <a href="https://github.com/abinayaofficialpage" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="social-pill">
+          <div class="hero-socials">
+            <a href="https://github.com/abinayaofficialpage" target="_blank" rel="noopener noreferrer">
               <i class="fab fa-github"></i> GitHub
             </a>
-            <a href="https://www.linkedin.com/in/abinaya-r-9ab726409" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="social-pill">
+            <a href="https://www.linkedin.com/in/abinaya-r-9ab726409" target="_blank" rel="noopener noreferrer">
               <i class="fab fa-linkedin-in"></i> LinkedIn
             </a>
-            <a href="mailto:abinayaofficialpage@gmail.com" aria-label="Email" class="social-pill">
+            <a href="mailto:abinayaofficialpage@gmail.com">
               <i class="fas fa-envelope"></i> Email
             </a>
           </div>
         </div>
 
-        <div class="hero__visual reveal-scale">
-          <div class="circle-avatar-ring">
-            <img src="portfolio.jpg" alt="Abinaya R - Full Stack Developer" class="circle-avatar-img" />
+        <div class="hero-right">
+          <div class="avatar-orbit">
+            <div class="avatar-frame">
+              <img src="portfolio.jpg" alt="Abinaya R" />
+            </div>
+            <div class="orbit-tag tag-top">
+              <i class="fas fa-code"></i> Full Stack Dev
+            </div>
+            <div class="orbit-tag tag-bottom">
+              <i class="fas fa-location-dot"></i> Erode, India
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="about section" id="about">
+    <section class="section" id="about">
       <div class="container">
-        <div class="section__header reveal-up">
-          <span class="section__tag">About Me</span>
-          <h2 class="section__title">Crafting Clean Code &amp; Smooth Experiences</h2>
+        <div class="sec-head jump-in">
+          <span class="sec-pill">My Story</span>
+          <h2 class="sec-title">Code With Clarity. Build With Purpose.</h2>
         </div>
 
-        <div class="bento-grid">
-          <div class="bento-card bento-card--wide tilt-card reveal-up">
-            <div class="bento-icon"><i class="fas fa-sparkles"></i></div>
-            <h3>Who I Am</h3>
+        <div class="split-grid">
+          <div class="glass-card slide-left">
+            <div class="card-badge"><i class="fas fa-sparkles"></i> Who I Am</div>
+            <h3>Turning Real Ideas Into Working Web Apps</h3>
             <p>
-              I am a <strong>Full Stack Developer</strong> from Erode, Tamil Nadu, holding a B.Sc. in Information Technology from Vellalar College for Women (2023–2026). I build responsive web applications across <strong>React.js, JavaScript (ES6+), Node.js, Express.js, and MongoDB</strong> with a strong focus on clean code and continuous learning.
+              I'm <strong>Abinaya R</strong>, a B.Sc. Information Technology graduate (2023–2026) from Vellalar College for Women, based in Erode. I specialise in crafting crisp front-end experiences paired with clean REST APIs and reliable MongoDB databases.
             </p>
             <p>
-              From engineering responsive interfaces and RESTful APIs during my internship with <strong>Prime Vector / Prime Vector Private Limited</strong> to developing <em>DoorStepLog</em> and <em>SkillForge LMS</em>, I combine strong technical execution with time management and leadership.
+              Beyond building my own full-stack products like <strong>DoorStepLog</strong> and <strong>SkillForge</strong>, I actively partner with final-year college students to design, develop, and deliver complete academic software projects on time.
             </p>
           </div>
 
-          <div class="bento-card tilt-card reveal-up">
-            <div class="bento-icon"><i class="fas fa-map-pin"></i></div>
-            <h3>Quick Info</h3>
-            <ul class="info-list">
+          <div class="glass-card slide-right">
+            <div class="card-badge"><i class="fas fa-id-card"></i> Quick Snapshot</div>
+            <ul class="snap-list">
               <li><span>Name</span><strong>Abinaya R</strong></li>
-              <li><span>Role</span><strong>Full Stack Developer</strong></li>
-              <li><span>Location</span><strong>Erode, Tamil Nadu</strong></li>
-              <li><span>Phone</span><a href="tel:+919994496216">9994496216</a></li>
-              <li><span>Email</span><a href="mailto:abinayaofficialpage@gmail.com">abinayaofficialpage@gmail.com</a></li>
+              <li><span>Focus</span><strong>MERN Stack &amp; UI</strong></li>
+              <li><span>Degree</span><strong>B.Sc. IT (2023–2026)</strong></li>
+              <li><span>Current Work</span><strong>Freelance Final-Year Projects</strong></li>
+              <li><span>Base</span><strong>Erode, Tamil Nadu</strong></li>
+              <li><span>Phone</span><a href="tel:+919994496216">+91 9994496216</a></li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="skills section" id="skills">
+    <section class="section service-section" id="services">
       <div class="container">
-        <div class="section__header reveal-up">
-          <span class="section__tag">Tech Arsenal</span>
-          <h2 class="section__title">Skills &amp; Technologies</h2>
+        <div class="sec-head jump-in">
+          <span class="sec-pill">Currently Active</span>
+          <h2 class="sec-title">Final-Year Student Project Building</h2>
         </div>
 
-        <div class="skills__grid">
-          <div class="skill-card tilt-card reveal-up">
-            <div class="skill-card__top">
-              <div class="skill-icon-box violet-gradient">
-                <i class="fas fa-layer-group"></i>
-              </div>
-              <h3>Frontend &amp; Programming</h3>
+        <div class="service-banner slide-left">
+          <div class="service-main">
+            <span class="active-chip"><i class="fas fa-circle"></i> Taking New Orders</span>
+            <h3>Complete Academic Projects, Built &amp; Explained Simply</h3>
+            <p>
+              Currently helping final-year college students turn their project titles into working, viva-ready full-stack web applications — from database design and clean UI to local setup and demo walkthrough.
+            </p>
+            <div class="service-tags">
+              <span>Full Stack Web Apps</span>
+              <span>React / HTML / CSS / JS</span>
+              <span>Node.js &amp; MongoDB</span>
+              <span>Clean Source Code</span>
+              <span>Viva-Ready Explanation</span>
             </div>
-            <div class="skill-pills">
-              <span class="skill-pill"><i class="fab fa-js"></i> JavaScript (ES6+)</span>
-              <span class="skill-pill"><i class="fab fa-html5"></i> HTML5</span>
-              <span class="skill-pill"><i class="fab fa-css3-alt"></i> CSS3</span>
-              <span class="skill-pill"><i class="fab fa-react"></i> React.js</span>
-              <span class="skill-pill"><i class="fas fa-bolt"></i> Vite</span>
-              <span class="skill-pill"><i class="fas fa-mobile-screen"></i> Responsive Web Design</span>
+          </div>
+          <div class="service-action slide-right">
+            <a href="#contact" class="btn btn-primary btn-block">
+              <span>Discuss Your Project</span>
+              <i class="fas fa-paper-plane"></i>
+            </a>
+            <small>Fast response via Email or Phone</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="sec-head jump-in">
+          <span class="sec-pill">Toolkit</span>
+          <h2 class="sec-title">Technologies I Work With</h2>
+        </div>
+
+        <div class="triple-grid">
+          <div class="glass-card slide-left">
+            <div class="icon-orb orb-purple"><i class="fas fa-laptop-code"></i></div>
+            <h3>Interface &amp; Logic</h3>
+            <div class="pill-wrap">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript (ES6+)</span>
+              <span>React.js</span>
+              <span>Vite</span>
+              <span>Responsive Layouts</span>
             </div>
           </div>
 
-          <div class="skill-card tilt-card reveal-up">
-            <div class="skill-card__top">
-              <div class="skill-icon-box blue-gradient">
-                <i class="fas fa-server"></i>
-              </div>
-              <h3>Backend &amp; Database</h3>
-            </div>
-            <div class="skill-pills">
-              <span class="skill-pill"><i class="fab fa-node-js"></i> Node.js</span>
-              <span class="skill-pill"><i class="fas fa-route"></i> Express.js</span>
-              <span class="skill-pill"><i class="fas fa-plug"></i> RESTful APIs</span>
-              <span class="skill-pill"><i class="fas fa-database"></i> MongoDB</span>
+          <div class="glass-card slide-right">
+            <div class="icon-orb orb-cyan"><i class="fas fa-server"></i></div>
+            <h3>Server &amp; Data</h3>
+            <div class="pill-wrap">
+              <span>Node.js</span>
+              <span>Express.js</span>
+              <span>REST APIs</span>
+              <span>MongoDB</span>
+              <span>Mongoose</span>
             </div>
           </div>
 
-          <div class="skill-card tilt-card reveal-up">
-            <div class="skill-card__top">
-              <div class="skill-icon-box mixed-gradient">
-                <i class="fas fa-screwdriver-wrench"></i>
-              </div>
-              <h3>Tools &amp; Soft Skills</h3>
-            </div>
-            <div class="skill-pills">
-              <span class="skill-pill"><i class="fab fa-git-alt"></i> Git</span>
-              <span class="skill-pill"><i class="fab fa-github"></i> GitHub</span>
-              <span class="skill-pill"><i class="fas fa-code"></i> Visual Studio</span>
-              <span class="skill-pill"><i class="fas fa-clock"></i> Time Management</span>
-              <span class="skill-pill"><i class="fas fa-users"></i> Leadership</span>
+          <div class="glass-card slide-left">
+            <div class="icon-orb orb-pink"><i class="fas fa-screwdriver-wrench"></i></div>
+            <h3>Workflow &amp; Strengths</h3>
+            <div class="pill-wrap">
+              <span>Git</span>
+              <span>GitHub</span>
+              <span>VS Code</span>
+              <span>Time Management</span>
+              <span>Leadership</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="experience section" id="experience">
+    <section class="section" id="experience">
       <div class="container">
-        <div class="section__header reveal-up">
-          <span class="section__tag">Experience</span>
-          <h2 class="section__title">Work &amp; Internship</h2>
+        <div class="sec-head jump-in">
+          <span class="sec-pill">Journey</span>
+          <h2 class="sec-title">Hands-On Internship Experience</h2>
         </div>
 
-        <div class="exp-card tilt-card reveal-up">
-          <div class="exp-card__header">
+        <div class="glass-card exp-box slide-right">
+          <div class="exp-top">
             <div>
-              <span class="exp-badge">Internship</span>
-              <h3 class="exp-role">Full Stack Development Intern</h3>
-              <p class="exp-company"><i class="fas fa-building"></i> Prime Vector Private Limited (Prime Vector)</p>
+              <span class="exp-tag">Internship</span>
+              <h3>Full Stack Development Intern</h3>
+              <p class="exp-org"><i class="fas fa-building"></i> Prime Vector Private Limited</p>
             </div>
-            <div class="exp-duration">
-              <i class="far fa-calendar"></i> May 2026 – Nov 2026 (Cert: 12/08/2026 – 15/11/2026)
-            </div>
+            <span class="exp-date">May 2026 – Nov 2026</span>
           </div>
-
-          <ul class="exp-points">
-            <li>
-              <i class="fas fa-check-circle"></i>
-              <span>Engineered responsive user interfaces and modular front-end components using <strong>React.js, JavaScript (ES6+), HTML5, and CSS3</strong> across core application views.</span>
-            </li>
-            <li>
-              <i class="fas fa-check-circle"></i>
-              <span>Designed and implemented <strong>RESTful backend APIs</strong> and 3 structured <strong>MongoDB schemas</strong> (User, Course, Feedback) using Node.js and Express.js, while collaborating across Git-based deployment workflows.</span>
-            </li>
-            <li>
-              <i class="fas fa-check-circle"></i>
-              <span>Completed Fullstack Web Development internship training with <strong>Prime Vector</strong> (12/08/2026 – 15/11/2026), building practical full-stack application features.</span>
-            </li>
+          <ul class="exp-list">
+            <li><i class="fas fa-check"></i> Built responsive interfaces and modular UI components using React.js, JavaScript (ES6+), HTML5, and CSS3.</li>
+            <li><i class="fas fa-check"></i> Created RESTful APIs and structured MongoDB schemas (User, Course, Feedback) using Node.js and Express.js.</li>
+            <li><i class="fas fa-check"></i> Collaborated on full-stack application features using Git and GitHub workflows.</li>
           </ul>
-
-          <div class="exp-actions">
-            <button
-              type="button"
-              class="btn-cert-view"
-              data-cert-title="Internship Completion Certificate — Prime Vector"
-              data-cert-meta="Fullstack Web Development • 12/08/2026 to 15/11/2026"
-              data-cert-img="prime-vector-internship.pdf"
-            >
-              <i class="fas fa-eye"></i> View Internship Certificate
-            </button>
-          </div>
+          <button type="button" class="cert-btn"
+            data-title="Internship Certificate — Prime Vector"
+            data-meta="Fullstack Web Development • 12/08/2026 – 15/11/2026"
+            data-file="prime-vector-internship.pdf">
+            <i class="fas fa-eye"></i> Preview Certificate
+          </button>
         </div>
       </div>
     </section>
 
-    <section class="projects section" id="projects">
+    <section class="section" id="projects">
       <div class="container">
-        <div class="section__header reveal-up">
-          <span class="section__tag">Featured Work</span>
-          <h2 class="section__title">Projects Built From Scratch</h2>
+        <div class="sec-head jump-in">
+          <span class="sec-pill">Selected Builds</span>
+          <h2 class="sec-title">Projects Engineered End-to-End</h2>
         </div>
 
-        <div class="projects__grid">
-          <article class="project-card tilt-card reveal-up">
-            <div class="project-banner banner-violet">
-              <i class="fas fa-clipboard-user banner-icon"></i>
-              <span class="project-tag">Full Stack MERN</span>
+        <div class="projects-grid">
+          <article class="project-tile slide-left">
+            <div class="proj-head grad-one">
+              <span class="proj-cat">MERN Stack • Tech World</span>
+              <i class="fas fa-clipboard-user proj-bg-icon"></i>
             </div>
-
-            <div class="project-body">
-              <div class="project-title-row">
+            <div class="proj-body">
+              <div class="proj-title-line">
                 <div>
                   <h3>DoorStepLog</h3>
-                  <p class="project-sub">Visitor &amp; Staff Shift Management System • Tech World</p>
+                  <small>Visitor &amp; Staff Shift Management</small>
                 </div>
-                <a href="https://github.com/abinayaofficialpage/door-step-log" target="_blank" rel="noopener noreferrer" class="icon-circle" aria-label="DoorStepLog GitHub Repository">
+                <a href="https://github.com/abinayaofficialpage/door-step-log" target="_blank" rel="noopener noreferrer" class="repo-btn" aria-label="DoorStepLog GitHub">
                   <i class="fab fa-github"></i>
                 </a>
               </div>
-
-              <p class="project-desc">
-                Built a full-stack MERN visitor and staff shift management application for <strong>Tech World</strong> with persistent MongoDB storage across page reloads.
+              <p>
+                A persistent front-desk application built for Tech World to streamline daily visitor traffic and operator shift accountability.
               </p>
-
-              <ul class="project-highlights">
-                <li>Visitor check-ins, check-outs, department &amp; visit-purpose tracking, and live record editing</li>
-                <li>Search and status filters across New, Recent, Old, and All views</li>
-                <li>Staff shift logs stored persistently in MongoDB</li>
+              <ul class="proj-points">
+                <li>Check-in, check-out, department &amp; visit-purpose tracking</li>
+                <li>Live record editing with MongoDB persistence</li>
+                <li>Search &amp; status filters across New, Recent, Old, and All views</li>
+                <li>Dedicated staff shift login/logout logs</li>
               </ul>
-
-              <div class="project-stack">
+              <div class="proj-stack">
                 <span>React.js</span>
                 <span>Node.js</span>
                 <span>Express.js</span>
                 <span>MongoDB</span>
+                <span>Mongoose</span>
               </div>
             </div>
           </article>
 
-          <article class="project-card tilt-card reveal-up">
-            <div class="project-banner banner-blue">
-              <i class="fas fa-graduation-cap banner-icon"></i>
-              <span class="project-tag">Full Stack MERN</span>
+          <article class="project-tile slide-right">
+            <div class="proj-head grad-two">
+              <span class="proj-cat">MERN Stack • LMS</span>
+              <i class="fas fa-graduation-cap proj-bg-icon"></i>
             </div>
-
-            <div class="project-body">
-              <div class="project-title-row">
+            <div class="proj-body">
+              <div class="proj-title-line">
                 <div>
                   <h3>SkillForge</h3>
-                  <p class="project-sub">MERN Stack Learning Management System (LMS)</p>
+                  <small>Learning Management Platform</small>
                 </div>
-                <a href="https://github.com/abinayaofficialpage/SkillForge" target="_blank" rel="noopener noreferrer" class="icon-circle" aria-label="SkillForge LMS GitHub Repository">
+                <a href="https://github.com/abinayaofficialpage/SkillForge" target="_blank" rel="noopener noreferrer" class="repo-btn" aria-label="SkillForge GitHub">
                   <i class="fab fa-github"></i>
                 </a>
               </div>
-
-              <p class="project-desc">
-                Architected a full-stack MERN learning platform organizing 10 structured tracks across programming fundamentals and web development with ordered playlists and search/module filtering.
+              <p>
+                A structured developer learning hub bringing guided playlists, practice assessments, and interview prep into one unified platform.
               </p>
-
-              <ul class="project-highlights">
-                <li>10 structured tracks across HTML5, CSS3, React.js, Node.js, and MongoDB</li>
-                <li>Ordered playlists with search and module filtering</li>
-                <li>3-tier post-video practice system (Beginner, Intermediate, Advanced)</li>
-                <li>55+ question interview preparation hub backed by Express REST APIs and MongoDB schemas</li>
+              <ul class="proj-points">
+                <li>10 curated tracks across web &amp; programming fundamentals</li>
+                <li>Ordered playlists with instant search &amp; module filtering</li>
+                <li>3-tier practice system: Beginner, Intermediate, Advanced</li>
+                <li>55+ question interview hub powered by REST APIs</li>
               </ul>
-
-              <div class="project-stack">
+              <div class="proj-stack">
                 <span>MongoDB</span>
                 <span>Express.js</span>
                 <span>React.js</span>
@@ -331,86 +337,74 @@
       </div>
     </section>
 
-    <section class="education section" id="education">
+    <section class="section" id="certificates">
       <div class="container">
-        <div class="section__header reveal-up">
-          <span class="section__tag">Education &amp; Certifications</span>
-          <h2 class="section__title">Academic &amp; Training Credentials</h2>
+        <div class="sec-head jump-in">
+          <span class="sec-pill">Credentials Wall</span>
+          <h2 class="sec-title">Education &amp; Verified Certificates</h2>
         </div>
 
-        <div class="edu-grid">
-          <div class="edu-card tilt-card reveal-up">
-            <span class="edu-date">2023 – 2026</span>
-            <div class="edu-icon"><i class="fas fa-university"></i></div>
-            <h3>B.Sc. in Information Technology</h3>
-            <p class="edu-inst">Vellalar College for Women</p>
-            <p class="edu-desc">Undergraduate degree in Information Technology covering software development, web technologies, and database fundamentals.</p>
+        <div class="cert-grid">
+          <div class="cert-card slide-left">
+            <div class="cert-ribbon ribbon-dark"><i class="fas fa-university"></i> Degree</div>
+            <span class="cert-year">2023 – 2026</span>
+            <h3>B.Sc. Information Technology</h3>
+            <p class="cert-issuer">Vellalar College for Women</p>
+            <p class="cert-desc">Strong foundation in software engineering, web development, and database systems.</p>
           </div>
 
-          <div class="edu-card tilt-card reveal-up">
-            <span class="edu-date">13/05/2026 – 10/08/2026</span>
-            <div class="edu-icon"><i class="fas fa-award"></i></div>
+          <div class="cert-card slide-right">
+            <div class="cert-ribbon ribbon-violet"><i class="fas fa-award"></i> Course</div>
+            <span class="cert-year">13/05/2026 – 10/08/2026</span>
             <h3>Full Stack Development Course</h3>
-            <p class="edu-inst">Prime Vector — Course Completion Certificate</p>
-            <p class="edu-desc">Certified completion of Fullstack Web Development course with Prime Vector (ISO 9001:2015 Certified).</p>
-            <button
-              type="button"
-              class="btn-cert-view"
-              data-cert-title="Course Completion Certificate — Prime Vector"
-              data-cert-meta="Fullstack Web Development • 13/05/2026 to 10/08/2026"
-              data-cert-img="prime-vector-course.pdf"
-            >
+            <p class="cert-issuer">Prime Vector (ISO 9001:2015)</p>
+            <p class="cert-desc">Hands-on full-stack training with verified completion certificate.</p>
+            <button type="button" class="cert-btn"
+              data-title="Course Completion — Prime Vector"
+              data-meta="Fullstack Web Development • 13/05/2026 – 10/08/2026"
+              data-file="prime-vector-course.pdf">
               <i class="fas fa-eye"></i> View Certificate
             </button>
           </div>
 
-          <div class="edu-card tilt-card reveal-up">
-            <span class="edu-date">12/08/2026 – 15/11/2026</span>
-            <div class="edu-icon"><i class="fas fa-laptop-code"></i></div>
-            <h3>Fullstack Web Development Internship</h3>
-            <p class="edu-inst">Prime Vector — Internship Completion Certificate</p>
-            <p class="edu-desc">Completed internship in Fullstack Web Development with Prime Vector, delivering practical front-end and back-end modules.</p>
-            <button
-              type="button"
-              class="btn-cert-view"
-              data-cert-title="Internship Completion Certificate — Prime Vector"
-              data-cert-meta="Fullstack Web Development • 12/08/2026 to 15/11/2026"
-              data-cert-img="prime-vector-internship.pdf"
-            >
+          <div class="cert-card slide-left">
+            <div class="cert-ribbon ribbon-blue"><i class="fas fa-laptop-code"></i> Internship</div>
+            <span class="cert-year">12/08/2026 – 15/11/2026</span>
+            <h3>Fullstack Web Dev Internship</h3>
+            <p class="cert-issuer">Prime Vector</p>
+            <p class="cert-desc">Delivered practical front-end and back-end modules during internship tenure.</p>
+            <button type="button" class="cert-btn"
+              data-title="Internship Certificate — Prime Vector"
+              data-meta="Fullstack Web Development • 12/08/2026 – 15/11/2026"
+              data-file="prime-vector-internship.pdf">
               <i class="fas fa-eye"></i> View Certificate
             </button>
           </div>
 
-          <div class="edu-card tilt-card reveal-up">
-            <span class="edu-date">09 May 2025 – 23 May 2025</span>
-            <div class="edu-icon"><i class="fas fa-certificate"></i></div>
-            <h3>Full Stack Web Development Internship Training</h3>
-            <p class="edu-inst">Nurture Infotech (ISO 9001:2015 Certified)</p>
-            <p class="edu-desc">Completed hands-on training in full-stack web development fundamentals and workflows.</p>
-            <button
-              type="button"
-              class="btn-cert-view"
-              data-cert-title="Internship Training Certificate — Nurture Infotech"
-              data-cert-meta="Full Stack Web Development • 09 May 2025 – 23 May 2025"
-              data-cert-img="nurture-cert.pdf"
-            >
+          <div class="cert-card slide-right">
+            <div class="cert-ribbon ribbon-pink"><i class="fas fa-certificate"></i> Training</div>
+            <span class="cert-year">09 May 2025 – 23 May 2025</span>
+            <h3>Full Stack Web Dev Training</h3>
+            <p class="cert-issuer">Nurture Infotech (ISO 9001:2015)</p>
+            <p class="cert-desc">15-day intensive internship training covering core web development workflows.</p>
+            <button type="button" class="cert-btn"
+              data-title="Internship Training — Nurture Infotech"
+              data-meta="Full Stack Web Development • 09 May – 23 May 2025"
+              data-file="nurture-cert.pdf">
               <i class="fas fa-eye"></i> View Certificate
             </button>
           </div>
 
-          <div class="edu-card tilt-card reveal-up">
-            <span class="edu-date">14 Aug 2024 – 12 Sep 2024</span>
-            <div class="edu-icon"><i class="fas fa-code-branch"></i></div>
-            <h3>Full Stack Development Internship</h3>
-            <p class="edu-inst">Novi Tech R&amp;D Private Limited</p>
-            <p class="edu-desc">Gained early practical exposure to full-stack web development concepts and application building.</p>
-            <button
-              type="button"
-              class="btn-cert-view"
-              data-cert-title="Internship Certificate — Novi Tech R&amp;D Private Limited"
-              data-cert-meta="Full Stack Development • 14 Aug 2024 – 12 Sep 2024"
-              data-cert-img="novitech-cert.pdf"
-            >
+          <div class="cert-card slide-left">
+            <div class="cert-ribbon ribbon-cyan"><i class="fas fa-code-branch"></i> Internship</div>
+            <span class="cert-year">14 Aug 2024 – 12 Sep 2024</span>
+            <h3>Full Stack Dev Internship</h3>
+            <p class="cert-issuer">Novi Tech R&amp;D Private Limited</p>
+            <p class="cert-desc">Early industry exposure to modern full-stack concepts and web builds.</p>
+            <button type="button" class="cert-btn"
+              data-title="Internship Certificate — Novi Tech R&D"
+              data-meta="Full Stack Development • 14 Aug – 12 Sep 2024"
+              data-file="novitech-cert.pdf">
               <i class="fas fa-eye"></i> View Certificate
             </button>
           </div>
@@ -418,47 +412,42 @@
       </div>
     </section>
 
-    <section class="contact section" id="contact">
+    <section class="section" id="contact">
       <div class="container">
-        <div class="section__header reveal-up">
-          <span class="section__tag">Contact</span>
-          <h2 class="section__title">Let's Build Something Together</h2>
+        <div class="sec-head jump-in">
+          <span class="sec-pill">Say Hello</span>
+          <h2 class="sec-title">Let's Create Something Great</h2>
         </div>
 
-        <div class="contact__wrapper reveal-up">
-          <div class="contact__info">
-            <h3>Get In Touch</h3>
-            <p>
-              Looking for a dedicated Full Stack or Frontend Developer? Drop a message or reach out directly through any of the channels below.
-            </p>
+        <div class="contact-shell">
+          <div class="contact-left slide-left">
+            <h3>Start a Conversation</h3>
+            <p>Hiring for a Full Stack / Frontend role, or need a final-year academic project built cleanly? Reach out directly.</p>
 
-            <div class="contact-links">
-              <a href="mailto:abinayaofficialpage@gmail.com" class="contact-tile">
-                <div class="tile-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-cards">
+              <a href="mailto:abinayaofficialpage@gmail.com" class="c-item">
+                <i class="fas fa-envelope"></i>
                 <div>
                   <small>Email</small>
                   <strong>abinayaofficialpage@gmail.com</strong>
                 </div>
               </a>
-
-              <a href="tel:+919994496216" class="contact-tile">
-                <div class="tile-icon"><i class="fas fa-phone"></i></div>
+              <a href="tel:+919994496216" class="c-item">
+                <i class="fas fa-phone"></i>
                 <div>
                   <small>Phone</small>
                   <strong>+91 9994496216</strong>
                 </div>
               </a>
-
-              <a href="https://www.linkedin.com/in/abinaya-r-9ab726409" target="_blank" rel="noopener noreferrer" class="contact-tile">
-                <div class="tile-icon"><i class="fab fa-linkedin-in"></i></div>
+              <a href="https://www.linkedin.com/in/abinaya-r-9ab726409" target="_blank" rel="noopener noreferrer" class="c-item">
+                <i class="fab fa-linkedin-in"></i>
                 <div>
                   <small>LinkedIn</small>
                   <strong>linkedin.com/in/abinaya-r-9ab726409</strong>
                 </div>
               </a>
-
-              <a href="https://github.com/abinayaofficialpage" target="_blank" rel="noopener noreferrer" class="contact-tile">
-                <div class="tile-icon"><i class="fab fa-github"></i></div>
+              <a href="https://github.com/abinayaofficialpage" target="_blank" rel="noopener noreferrer" class="c-item">
+                <i class="fab fa-github"></i>
                 <div>
                   <small>GitHub</small>
                   <strong>github.com/abinayaofficialpage</strong>
@@ -467,42 +456,37 @@
             </div>
           </div>
 
-          <form class="contact__form" id="contact-form" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="name">Your Name</label>
-                <input type="text" id="name" name="name" placeholder="Abinaya R" required />
-                <small class="error-msg" id="name-error"></small>
+          <form class="contact-form slide-right" id="contact-form" novalidate>
+            <div class="row-2">
+              <div class="field">
+                <label for="name">Name</label>
+                <input type="text" id="name" placeholder="Your full name" required />
+                <small class="err" id="name-err"></small>
               </div>
-              <div class="form-group">
-                <label for="email">Your Email</label>
-                <input type="email" id="email" name="email" placeholder="you@example.com" required />
-                <small class="error-msg" id="email-error"></small>
+              <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="you@example.com" required />
+                <small class="err" id="email-err"></small>
               </div>
             </div>
 
-            <div class="form-group">
-              <label for="subject">Subject</label>
-              <input type="text" id="subject" name="subject" placeholder="Hiring / Collaboration Inquiry" required />
-              <small class="error-msg" id="subject-error"></small>
+            <div class="field">
+              <label for="subject">Topic</label>
+              <input type="text" id="subject" placeholder="Job Role / Final-Year Project Inquiry" required />
+              <small class="err" id="subject-err"></small>
             </div>
 
-            <div class="form-group">
+            <div class="field">
               <label for="message">Message</label>
-              <textarea id="message" name="message" rows="4" placeholder="Tell me about the role or project..." required></textarea>
-              <small class="error-msg" id="message-error"></small>
+              <textarea id="message" rows="4" placeholder="Tell me what you're looking to build..." required></textarea>
+              <small class="err" id="message-err"></small>
             </div>
 
-            <button type="submit" class="btn btn--primary btn--full">
+            <button type="submit" class="btn btn-primary btn-block">
               <span>Send Message</span>
               <i class="fas fa-paper-plane"></i>
             </button>
-
-            <p class="form-note">
-              <i class="fas fa-info-circle"></i> Note: Front-end validation is active. Connect a backend API or free form service (such as Formspree or Web3Forms) to send real emails.
-            </p>
-
-            <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
+            <div class="feedback" id="form-feedback"></div>
           </form>
         </div>
       </div>
@@ -510,38 +494,36 @@
   </main>
 
   <footer class="footer">
-    <div class="container footer__inner">
-      <p>&copy; 2026 <strong>Abinaya R</strong> &bull; Erode, Tamil Nadu</p>
-      <div class="footer__links">
-        <a href="https://github.com/abinayaofficialpage" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/abinaya-r-9ab726409" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-        <a href="mailto:abinayaofficialpage@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+    <div class="container footer-row">
+      <p>&copy; 2026 <strong>Abinaya R</strong> &bull; Crafted in Erode, Tamil Nadu</p>
+      <div class="footer-icons">
+        <a href="https://github.com/abinayaofficialpage" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/abinaya-r-9ab726409" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+        <a href="mailto:abinayaofficialpage@gmail.com"><i class="fas fa-envelope"></i></a>
       </div>
     </div>
   </footer>
 
-  <div class="cert-modal" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" aria-hidden="true">
-    <div class="cert-modal__dialog">
-      <div class="cert-modal__header">
+  <div class="modal" id="cert-modal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-top">
         <div>
-          <h3 id="cert-modal-title">Certificate Preview</h3>
-          <p id="cert-modal-meta"></p>
+          <h3 id="modal-title">Certificate</h3>
+          <p id="modal-meta"></p>
         </div>
-        <button type="button" class="cert-modal__close" id="cert-modal-close" aria-label="Close certificate preview">
-          <i class="fas fa-times"></i>
-        </button>
+        <button type="button" class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
       </div>
-      <div class="cert-modal__body">
-        <iframe id="cert-modal-pdf" title="Certificate PDF Preview" hidden></iframe>
-        <img id="cert-modal-image" src="" alt="Certificate Image Preview" hidden />
-        <p class="cert-modal__fallback" id="cert-modal-fallback" hidden>
-          Certificate file not found in folder. Check that <strong id="cert-missing-filename"></strong> is placed in your portfolio folder with the exact same name and extension.
+      <div class="modal-body">
+        <iframe id="modal-pdf" title="PDF Certificate Preview" hidden></iframe>
+        <img id="modal-img" src="" alt="Certificate Preview" hidden />
+        <p class="modal-fallback" id="modal-fallback" hidden>
+          File not found: <strong id="missing-file"></strong>. Place it inside your portfolio folder with this exact name.
         </p>
       </div>
     </div>
   </div>
 
-  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+  <button class="top-btn" id="top-btn" aria-label="Scroll to top">
     <i class="fas fa-chevron-up"></i>
   </button>
 
